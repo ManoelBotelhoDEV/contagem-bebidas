@@ -23,7 +23,8 @@ o progresso (geladeiras e itens já confirmados) é recuperado (vale por 12 hora
 | Momento | E-mails enviados |
 |---|---|
 | Abertura (Almoço ou Jantar) | Comprovante da contagem, com **Geladeira 1, 2, 3 e Total** por item. A contagem fica guardada, em nome de quem contou. |
-| Fechamento (Almoço ou Jantar) | Comprovante do fechamento (mesmas colunas) **+ Relatório final** com a contagem de **todos os funcionários** do turno. |
+| 1º fechamento do turno | Só o **comprovante** do fechamento (mesmas colunas). |
+| 2º fechamento do turno (outra pessoa) | Comprovante do fechamento **+ Relatório final** com a contagem de **todos os funcionários** do turno. |
 
 **Relatório final.** Uma linha por bebida e estas colunas:
 **Abertura de cada pessoa que abriu | Fechamento de cada pessoa que fechou | Diferença.**
@@ -43,7 +44,7 @@ Schweppes  |     44     |     45     |      40      |      40      |          <-
 - Quem abre **não precisa ser** quem fecha: as colunas de abertura e de fechamento são independentes.
 - O número de colunas acompanha o número de pessoas que contaram (1 abertura e 1 fechamento = 2 colunas de dados, 3 aberturas = 3 colunas, e assim por diante). A ordem é a de quem contou primeiro.
 - Cada pessoa é identificada pelo **nome digitado** (maiúsculas, acentos e espaços extras são ignorados). Se a mesma pessoa contar de novo o mesmo momento do turno, vale a **última** contagem dela.
-- O relatório final é enviado **a cada fechamento** e traz tudo o que já foi registrado até ali. O e-mail do último a fechar é o completo; o assunto informa quantas aberturas e fechamentos já entraram. Se só um dos fechamentos chegou, a Diferença usa esse fechamento (desde que as aberturas batam).
+- O relatório final é enviado **somente a partir do 2º fechamento** (duas pessoas diferentes). O 1º fechamento envia apenas o comprovante. Se a mesma pessoa refizer a contagem, continua valendo como 1 fechamento. O assunto do e-mail informa quantas aberturas e fechamentos entraram.
 - Só entram contagens do **mesmo turno** (Almoço com Almoço, Jantar com Jantar) feitas nas **últimas 16 horas**, então o jantar que termina depois da meia-noite funciona e as contagens de ontem ficam de fora.
 - Se ninguém tiver registrado a abertura do turno, o dono recebe o comprovante do fechamento e um e-mail de **aviso** ("Fechamento sem abertura"), e o funcionário vê um alerta na tela final.
 - **Se o armazenamento falhar** (por exemplo, o Netlify Blobs não estar disponível), o comprovante por e-mail **continua saindo normalmente**. O e-mail traz um aviso laranja no topo com o **detalhe técnico do erro**, o funcionário vê um aviso na tela final, e o relatório final de diferenças pode não ser gerado naquele turno. O erro completo também fica em *Logs → Functions → relatorio* na Netlify.

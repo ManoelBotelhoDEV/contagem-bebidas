@@ -370,7 +370,11 @@ function criarHandler(deps = {}) {
       // garante a contagem que acabou de chegar, mesmo que a leitura ainda não a mostre
       fechamentos = fechamentos.filter((c) => slugNome(c.nome) !== slugNome(dados.nome)).concat(propria);
 
-      if (aberturas.length) {
+      if (!aberturas.length) {
+        emails.push(montarEmailSemAbertura(dados, quando, falhaArmazenamento));
+        final = 'sem_abertura';
+      } else if (fechamentos.length >= 2) {
+        // relatório final só a partir do segundo fechamento (2 pessoas contam)
         emails.push(montarEmailFinal({
           turno: dados.turno,
           aberturas: porHorario(aberturas),
@@ -378,8 +382,8 @@ function criarHandler(deps = {}) {
         }, quando));
         final = 'enviado';
       } else {
-        emails.push(montarEmailSemAbertura(dados, quando, falhaArmazenamento));
-        final = 'sem_abertura';
+        // primeiro fechamento: só o comprovante
+        final = 'aguardando';
       }
     }
 

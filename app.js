@@ -433,6 +433,8 @@
 
     if (data.final === 'enviado') {
       msg = 'Relatório enviado. O relatório final com as diferenças entre abertura e fechamento também foi enviado.';
+    } else if (data.final === 'aguardando') {
+      msg = 'Relatório de fechamento enviado. O relatório final será enviado quando o segundo fechamento for registrado.';
     } else if (data.final === 'sem_abertura') {
       msg = 'Relatório de fechamento enviado.';
       aviso.textContent = 'Atenção: não encontramos a contagem de abertura deste turno, então não foi possível calcular as diferenças. O responsável foi avisado por e-mail.';
